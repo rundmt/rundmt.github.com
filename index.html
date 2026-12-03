@@ -3,116 +3,165 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>A Letter from Derek</title>
     <link
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
       rel="stylesheet"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <title>A Letter from Derek</title>
     <style>
+      :root {
+        --bg: #f7f5f0;
+        --text: #1d1c1a;
+        --muted: #8a867e;
+        --rule: #e3dfd6;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141413;
+          --text: #ecebe7;
+          --muted: #8d8a83;
+          --rule: #2a2927;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
       body {
-        background: hsla(173, 89%, 70%, 1);
+        margin: 0;
+      }
 
-        background: linear-gradient(
-          90deg,
-          hsla(173, 89%, 70%, 1) 0%,
-          hsla(196, 68%, 38%, 1) 100%
-        );
+      body {
+        min-height: 100vh;
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 64px 24px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Newsreader", Georgia, serif;
+        -webkit-font-smoothing: antialiased;
+      }
 
-        background: -moz-linear-gradient(
-          90deg,
-          hsla(173, 89%, 70%, 1) 0%,
-          hsla(196, 68%, 38%, 1) 100%
-        );
+      .letter {
+        width: 100%;
+        max-width: 36rem;
+      }
 
-        background: -webkit-linear-gradient(
-          90deg,
-          hsla(173, 89%, 70%, 1) 0%,
-          hsla(196, 68%, 38%, 1) 100%
-        );
+      .lines {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+        text-wrap: balance;
+      }
+
+      .lines li + li {
+        margin-top: 0.6em;
+      }
+
+      .peace {
+        margin: 2.5rem 0 0;
+        font-size: 1.5rem;
+        color: var(--muted);
+      }
+
+      .links {
+        margin-top: 3.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--rule);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.125rem;
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: 0.875rem;
+      }
+
+      .links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.15s ease;
+      }
+
+      .links a:hover,
+      .links a:focus-visible {
+        color: var(--text);
+      }
+
+      .links i {
+        font-size: 0.95rem;
       }
     </style>
   </head>
-  <body
-    class="min-h-screen font-['Merriweather', serif] text-gray-800 py-12 px-4"
-  >
-    <div class="max-w-3xl mx-auto p-8 sm:p-12 text-gray-100">
-      <main class="space-y-6 text-lg leading-relaxed">
-        <p class="text-2xl font-bold">
-          Hello <br /><br />
-          I'm Derek<br /><br />
-          I'm a software engineer<br /><br />
-          I currently pay rent in New York City<br /><br />
-          I sometimes I make beats and DJ<br /><br />
-          That's all I got for now<br /><br />
-        </p>
-        <p>
-          <i class="fa-regular fa-hand-peace fa-2xl"></i>
-        </p>
-      </main>
+  <body>
+    <main class="letter">
+      <ul class="lines">
+        <li>Hello</li>
+        <li>I'm Derek</li>
+        <li>I'm a software engineer</li>
+        <li>I currently pay rent in New York City</li>
+        <li>I sometimes I make beats and DJ</li>
+        <li>That's all I got for now</li>
+      </ul>
 
-      <footer class="mt-12 pt-6">
-        <div class="grid grid-cols-3 gap-6 sm:grid-cols-6">
-          <a
-            href="https://instagram.com/derektorq"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex flex-col items-center text-white hover:text-gray-900"
-          >
-            <i class="fab fa-instagram text-2xl mb-2"></i>
-            <span class="text-xs">Instagram</span>
-          </a>
-          <a
-            href="https://twitter.com/derektorq"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex flex-col items-center text-white hover:text-gray-900"
-          >
-            <i class="fab fa-twitter text-2xl mb-2"></i>
-            <span class="text-xs">Twitter</span>
-          </a>
-          <a
-            href="https://linkedin.com/in/derektor"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex flex-col items-center text-white hover:text-gray-900"
-          >
-            <i class="fab fa-linkedin text-2xl mb-2"></i>
-            <span class="text-xs">LinkedIn</span>
-          </a>
-          <a
-            href="https://github.com/rundmt"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex flex-col items-center text-white hover:text-gray-900"
-          >
-            <i class="fab fa-github text-2xl mb-2"></i>
-            <span class="text-xs">Github</span>
-          </a>
-          <a
-            href="https://soundcloud.com/derektorq"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex flex-col items-center text-white hover:text-gray-900"
-          >
-            <i class="fab fa-soundcloud text-2xl mb-2"></i>
-            <span class="text-xs">Soundcloud</span>
-          </a>
-          <a
-            href="https://docs.google.com/document/d/1uYAl985h6x71265obeG2cSUObGf6UYV2X27GMf6gG9s/edit?usp=sharing"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex flex-col items-center text-white hover:text-gray-900"
-          >
-            <i class="far fa-file-lines text-2xl mb-2"></i>
-            <span class="text-xs">Resume</span>
-          </a>
-        </div>
-      </footer>
-    </div>
+      <p class="peace" aria-hidden="true">
+        <i class="fa-regular fa-hand-peace"></i>
+      </p>
+
+      <nav class="links">
+        <a
+          href="https://instagram.com/derektorq"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><i class="fab fa-instagram"></i>Instagram</a
+        >
+        <a
+          href="https://twitter.com/derektorq"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><i class="fab fa-twitter"></i>Twitter</a
+        >
+        <a
+          href="https://linkedin.com/in/derektor"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><i class="fab fa-linkedin"></i>LinkedIn</a
+        >
+        <a
+          href="https://github.com/rundmt"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><i class="fab fa-github"></i>Github</a
+        >
+        <a
+          href="https://soundcloud.com/derektorq"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><i class="fab fa-soundcloud"></i>Soundcloud</a
+        >
+        <a
+          href="https://docs.google.com/document/d/1uYAl985h6x71265obeG2cSUObGf6UYV2X27GMf6gG9s/edit?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><i class="far fa-file-lines"></i>Resume</a
+        >
+      </nav>
+    </main>
   </body>
 </html>
