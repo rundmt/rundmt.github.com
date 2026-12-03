@@ -19,7 +19,7 @@
       :root {
         --bg: #f7f5f0;
         --text: #1d1c1a;
-        --muted: #8a867e;
+        --muted: #6e6a62;
         --rule: #e3dfd6;
       }
 
@@ -85,16 +85,15 @@
         border-top: 1px solid var(--rule);
         display: flex;
         flex-wrap: wrap;
-        gap: 0.75rem 1.125rem;
+        gap: 1.5rem;
         font-family: "Inter", system-ui, sans-serif;
-        font-size: 0.875rem;
       }
 
       .links a {
+        position: relative;
         display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
         color: var(--muted);
+        font-size: 1.25rem;
         text-decoration: none;
         transition: color 0.15s ease;
       }
@@ -104,8 +103,24 @@
         color: var(--text);
       }
 
-      .links i {
-        font-size: 0.95rem;
+      .links a::after {
+        content: attr(aria-label);
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        left: 50%;
+        transform: translate(-50%, -2px);
+        font-size: 0.75rem;
+        white-space: nowrap;
+        color: var(--muted);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.15s ease, transform 0.15s ease;
+      }
+
+      .links a:hover::after,
+      .links a:focus-visible::after {
+        opacity: 1;
+        transform: translate(-50%, 0);
       }
     </style>
   </head>
@@ -126,40 +141,39 @@
 
       <nav class="links">
         <a
+          aria-label="Instagram"
           href="https://instagram.com/derektorq"
           target="_blank"
           rel="noopener noreferrer"
-          ><i class="fab fa-instagram"></i>Instagram</a
+          ><i class="fab fa-instagram"></i></a
         >
         <a
+          aria-label="Twitter"
           href="https://twitter.com/derektorq"
           target="_blank"
           rel="noopener noreferrer"
-          ><i class="fab fa-twitter"></i>Twitter</a
+          ><i class="fab fa-twitter"></i></a
         >
         <a
+          aria-label="LinkedIn"
           href="https://linkedin.com/in/derektor"
           target="_blank"
           rel="noopener noreferrer"
-          ><i class="fab fa-linkedin"></i>LinkedIn</a
+          ><i class="fab fa-linkedin"></i></a
         >
         <a
+          aria-label="Github"
           href="https://github.com/rundmt"
           target="_blank"
           rel="noopener noreferrer"
-          ><i class="fab fa-github"></i>Github</a
+          ><i class="fab fa-github"></i></a
         >
         <a
+          aria-label="Soundcloud"
           href="https://soundcloud.com/derektorq"
           target="_blank"
           rel="noopener noreferrer"
-          ><i class="fab fa-soundcloud"></i>Soundcloud</a
-        >
-        <a
-          href="https://docs.google.com/document/d/1uYAl985h6x71265obeG2cSUObGf6UYV2X27GMf6gG9s/edit?usp=sharing"
-          target="_blank"
-          rel="noopener noreferrer"
-          ><i class="far fa-file-lines"></i>Resume</a
+          ><i class="fab fa-soundcloud"></i></a
         >
       </nav>
     </main>
